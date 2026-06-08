@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Lead Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>LeadFlow</h2>
+
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#">Leads</a>
+            <a href="#">Pipeline</a>
+            <a href="#">Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>CRM Lead Management System</h1>
+                <p>Track and manage sales leads.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="themeToggle">Dark Mode</button>
+                <button id="resetBtn">Reset Demo Data</button>
+                <button id="exportBtn">Export Leads</button>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="card">
+                <h4>Total Leads</h4>
+                <h2 id="totalLeads">0</h2>
+            </div>
+
+            <div class="card">
+                <h4>Qualified Leads</h4>
+                <h2 id="qualifiedLeads">0</h2>
+            </div>
+
+            <div class="card">
+                <h4>Closed Won</h4>
+                <h2 id="closedWon">0</h2>
+            </div>
+
+            <div class="card">
+                <h4>Closed Lost</h4>
+                <h2 id="closedLost">0</h2>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="panel">
+                <h3>Sales Pipeline</h3>
+
+                <div class="pipeline">
+                    <div class="stage" id="newStage">New: 0</div>
+                    <div class="stage" id="contactedStage">Contacted: 0</div>
+                    <div class="stage" id="qualifiedStage">Qualified: 0</div>
+                    <div class="stage" id="proposalStage">Proposal: 0</div>
+                    <div class="stage" id="wonStage">Won: 0</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>Add / Edit Lead</h3>
+
+            <input type="text" id="leadName" placeholder="Lead Name">
+            <input type="text" id="leadCompany" placeholder="Company">
+            <input type="email" id="leadEmail" placeholder="Email">
+
+            <select id="leadStatus">
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Qualified</option>
+                <option>Proposal Sent</option>
+                <option>Closed Won</option>
+                <option>Closed Lost</option>
+            </select>
+
+            <button id="leadSubmitBtn">Add Lead</button>
+        </section>
+
+        <section class="table-section">
+            <div class="table-header">
+                <div>
+                    <h3>Lead Database</h3>
+                    <p>Search, filter, sort, edit, and delete sales leads.</p>
+                </div>
+
+                <div class="table-controls">
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Qualified">Qualified</option>
+                        <option value="Proposal Sent">Proposal Sent</option>
+                        <option value="Closed Won">Closed Won</option>
+                        <option value="Closed Lost">Closed Lost</option>
+                    </select>
+
+                    <button id="sortAZBtn">A-Z</button>
+                    <button id="sortZABtn">Z-A</button>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search leads..."
+                    >
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leadTable"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
